@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IOS Sandbox – učební simulátor příkazové řádky</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <section id="picker" class="picker">
+    <h1>IOS Sandbox</h1>
+    <p>Nauč se Cisco IOS v konzoli a hned uvidíš, co jsi nastavil.</p>
+    <div id="continue" class="continue"></div>
+    <button id="btn-home-guide">Příručka příkazů</button>
+    <h2>Kampaně</h2>
+    <div id="campaigns" class="campaigns"></div>
+    <h2>Volný režim</h2>
+    <p>Vyber zařízení a zkoušej, co chceš.</p>
+    <div class="picker-cards">
+      <button class="picker-card" data-type="switch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 12h.01M11 12h.01M15 12h.01M18 12h.01"/></svg>
+        <strong>Switch</strong><span>Catalyst 2960 · 24× FastEthernet, 2× GigabitEthernet</span>
+      </button>
+      <button class="picker-card" data-type="l3switch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18v7H3zM7 16.5h.01M11 16.5h.01M12 10V3M9 6l3-3 3 3"/></svg>
+        <strong>L3 switch</strong><span>Catalyst 3650 · 24× + 4× GigabitEthernet, směrování</span>
+      </button>
+      <button class="picker-card" data-type="router">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8 12h8M13 9l3 3-3 3M11 9l-3 3 3 3"/></svg>
+        <strong>Router</strong><span>ISR 4321 · 2× GigabitEthernet, 2× Serial</span>
+      </button>
+    </div>
+    <small>Neoficiální učební pomůcka. Není spojena se společností Cisco Systems.</small>
+  </section>
+
+  <dialog id="home-guide" class="home-guide card" aria-label="Příručka"><div id="home-guide-body" class="guide"></div></dialog>
+
+  <main id="app" class="app" data-view="console" hidden>
+    <header class="toolbar">
+      <strong class="brand">IOS Sandbox</strong>
+      <div class="group wide-only" role="group" aria-label="Šířka konzole">
+        <span class="label">Konzole</span>
+        <button data-width="40">40 %</button>
+        <button data-width="50">50 %</button>
+        <button data-width="65">65 %</button>
+        <button id="btn-solo">Jen konzole</button>
+      </div>
+      <div class="group secondary" role="group" aria-label="Velikost písma konzole">
+        <button id="btn-font-down" title="Menší písmo">A−</button>
+        <button id="btn-font-up" title="Větší písmo">A+</button>
+      </div>
+      <div class="group secondary">
+        <button id="btn-hints" title="České vysvětlení chyb pod hláškou IOS">Vysvětlivky</button>
+        <button id="btn-theme">Světlý motiv</button>
+      </div>
+      <span class="spacer"></span>
+      <button id="btn-guide" aria-pressed="false">Příručka</button>
+      <button id="btn-export" class="secondary">Stáhnout konfiguraci</button>
+      <button id="btn-reset" class="secondary">Smazat zařízení</button>
+      <button id="btn-switch">Přehled</button>
+      <button id="btn-more" aria-expanded="false">Více</button>
+    </header>
+    <nav class="view-tabs" aria-label="Zobrazení">
+      <button data-view="mission" class="mission-tab" aria-pressed="false">Mise</button>
+      <button data-view="console" aria-pressed="true">Konzole</button>
+      <button data-view="device" aria-pressed="false">Zařízení</button>
+    </nav>
+    <aside id="mission" class="mission card" aria-label="Zadání mise"></aside>
+    <section class="console" aria-label="Konzole">
+      <ol id="modemap" class="modemap" aria-label="Režimy konzole"></ol>
+      <div class="term-window">
+      <div class="term-head" aria-hidden="true"><i></i><i></i><i></i><span>Konzole · Cisco IOS</span></div>
+      <div id="terminal" class="terminal">
+        <div id="output" class="output" role="log" aria-live="polite"></div>
+        <label class="input-line">
+          <span id="prompt"></span><input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Příkaz">
+        </label>
+      </div>
+      </div>
+      <p class="hints"><kbd>Tab</kbd> doplnit · <kbd>?</kbd> nápověda · <kbd>↑</kbd><kbd>↓</kbd> historie · <kbd>Ctrl+Z</kbd> zpět do # · <kbd>Ctrl+L</kbd> vyčistit</p>
+    </section>
+    <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Šířka konzole" aria-valuemin="30" aria-valuemax="75" tabindex="0" title="Tažením změníš šířku, dvojklik obnoví 50 %"></div>
+    <section id="panel" class="panel" aria-label="Vizualizace zařízení"></section>
+    <aside id="guide" class="guide card" aria-label="Příručka"></aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
