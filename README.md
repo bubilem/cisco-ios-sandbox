@@ -1,5 +1,7 @@
 # IOS Sandbox
 
+**▶ Spustit v prohlížeči: https://bubilem.github.io/cisco-ios-sandbox/**
+
 Učební simulátor příkazové řádky Cisco IOS pro switch (Catalyst 2960), L3 switch (Catalyst 3650) a router (ISR 4321). Běží v prohlížeči, bez sestavování a bez závislostí.
 
 Neoficiální učební pomůcka, není spojena se společností Cisco Systems. Simuluje vybrané příkazy, ne celý IOS.
